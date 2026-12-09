@@ -1,5 +1,5 @@
 use criterion::{criterion_group, criterion_main, BenchmarkId, Criterion};
-use libsmx::sm3::Sm3Hasher;
+use libsmx_fix::sm3::Sm3Hasher;
 
 fn bench_sm3_digest(c: &mut Criterion) {
     let mut group = c.benchmark_group("SM3");

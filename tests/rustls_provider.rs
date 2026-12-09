@@ -17,12 +17,10 @@ use rustls::client::danger::{
 use rustls::client::ClientHandshake;
 use rustls::crypto::{CipherSuite, CryptoProvider, SignatureScheme, VerifiedIdentity};
 use rustls::enums::CertificateType;
-use rustls::{
-    ClientConfig, ClientSide, Connection, ServerConfig, ServerSide, SliceInput, Tcp,
-};
+use rustls::{ClientConfig, ClientSide, Connection, ServerConfig, ServerSide, SliceInput, Tcp};
 
-use libsmx::rustls_provider;
-use libsmx::sm2::{
+use libsmx_fix::rustls_provider;
+use libsmx_fix::sm2::{
     der::{public_key_to_spki_der, sig_from_der},
     generate_keypair, verify_message, DEFAULT_ID,
 };
@@ -318,7 +316,7 @@ fn test_tls13_sm4_ccm_sm3_handshake() {
     use std::borrow::Cow;
 
     static CCM_SUITES: &[&rustls::Tls13CipherSuite] =
-        &[libsmx::rustls_provider::tls13::TLS13_SM4_CCM_SM3];
+        &[libsmx_fix::rustls_provider::tls13::TLS13_SM4_CCM_SM3];
 
     let provider = CryptoProvider {
         tls13_cipher_suites: Cow::Borrowed(CCM_SUITES),

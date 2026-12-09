@@ -2,7 +2,7 @@
 //!
 //! 端到端测试：密钥生成 → 签名 → 验签 → 加密 → 解密
 
-use libsmx::sm9::{
+use libsmx_fix::sm9::{
     generate_enc_master_keypair, generate_enc_user_key, generate_sign_master_keypair,
     generate_sign_user_key, sm9_decrypt, sm9_encrypt, sm9_sign, sm9_verify, Sm9EncPubKey,
     Sm9SignPubKey,
@@ -180,10 +180,10 @@ mod pairing_reference_tests {
     /// This tests with a hardcoded known-good pairing value
     #[test]
     fn test_pairing_against_sm9core() {
-        use libsmx::sm9::fields::fp12::fp12_to_bytes;
-        use libsmx::sm9::groups::g1::G1Affine;
-        use libsmx::sm9::groups::g2::G2Affine;
-        use libsmx::sm9::pairing::pairing;
+        use libsmx_fix::sm9::fields::fp12::fp12_to_bytes;
+        use libsmx_fix::sm9::groups::g1::G1Affine;
+        use libsmx_fix::sm9::groups::g2::G2Affine;
+        use libsmx_fix::sm9::pairing::pairing;
         use sm9_core::{Group, G1, G2};
 
         // Get sm9_core reference pairing of generators

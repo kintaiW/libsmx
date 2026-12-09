@@ -3,7 +3,7 @@
 //! A.1 示例1：消息为 "abc"（3 字节）
 //! A.2 示例2：消息为 "abcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcd"（64 字节）
 
-use libsmx::sm3::Sm3Hasher;
+use libsmx_fix::sm3::Sm3Hasher;
 
 /// GB/T 32905-2016 附录 A.1
 /// 输入：M = "abc"

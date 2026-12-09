@@ -4,7 +4,7 @@
 //! 此文件提供功能完整性验证测试。
 
 use crypto_bigint::U256;
-use libsmx::sm2::{get_e, get_z, sign_with_k, verify, PrivateKey};
+use libsmx_fix::sm2::{get_e, get_z, sign_with_k, verify, PrivateKey};
 
 /// 使用标准附录 A 私钥和随机数进行签名，然后验签（往返测试）
 ///

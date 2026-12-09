@@ -43,6 +43,13 @@ PANIC_HITS=$(find src/ -name '*.rs' -exec awk '/#\[cfg\(test\)\]/{exit} {print F
   | grep 'panic!\|\.unwrap()\|\.expect(' \
   || true)
 
+# Reason: rustls 的 WebPkiSupportedAlgorithms::new 是 const fn 且只返回 Result；
+#   静态量初始化必须消掉 Err 分支。此处两个入参都是写死的静态非空列表，
+#   Err 在编译期即不可达，不是运行时输入触发的 panic。仅豁免这一条精确匹配。
+PANIC_HITS=$(printf '%s\n' "$PANIC_HITS" \
+  | grep -v 'panic!("bad WebPkiSupportedAlgorithms")' \
+  || true)
+
 if [ -n "$PANIC_HITS" ]; then
   # 统计行数
   COUNT=$(echo "$PANIC_HITS" | wc -l)

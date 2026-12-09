@@ -1,14 +1,14 @@
 [package]
-name = "libsmx"
+name = "libsmx-fix"
 version = "0.3.0"
 edition = "2021"
 rust-version = "1.87.0"
 authors = ["kintai <kintai@foxmail.com>"]
 license = "Apache-2.0"
-description = "Pure-Rust, no_std, constant-time SM2/SM3/SM4/SM9 Chinese cryptography (GB/T 32918/32905/32907/38635)"
-repository = "https://github.com/kintaiW/libsmx"
-documentation = "https://docs.rs/libsmx"
-homepage = "https://kintaiw.github.io/libsmx/"
+description = "Temporary patched libsmx with crypto-bigint 0.7 (RUSTSEC-2026-0387 fix); use upstream libsmx when fixed."
+repository = "https://github.com/salames316/libsmx"
+documentation = "https://docs.rs/libsmx-fix"
+homepage = "https://github.com/salames316/libsmx"
 categories = ["cryptography", "no-std"]
 keywords = ["sm2", "sm3", "sm4", "sm9", "cryptography"]
 readme = "README.md"
@@ -28,7 +28,7 @@ exclude = [
 ]
 
 [lib]
-name = "libsmx"
+name = "libsmx_fix"
 path = "src/lib.rs"
 
 [dependencies]
@@ -36,7 +36,7 @@ crypto-bigint = { version = "0.7", default-features = false }
 subtle    = { version = "2.6", default-features = false }
 zeroize   = { version = "1.8", default-features = false, features = ["derive"] }
 rand_core = { version = "0.6.2", default-features = false }
-rustls    = { git = "https://github.com/rustls/rustls.git", rev = "53db4d1398f16d5bac98eacf02f0dff4b242fd92", optional = true, default-features = false }
+rustls    = { version = "0.24.0-dev.3", git = "https://github.com/rustls/rustls.git", rev = "53db4d1398f16d5bac98eacf02f0dff4b242fd92", optional = true, default-features = false }
 pki-types = { package = "rustls-pki-types", version = "1", optional = true, features = ["alloc"] }
 getrandom = { version = "0.2", optional = true }
 

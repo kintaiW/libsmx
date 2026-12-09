@@ -43,7 +43,7 @@ fn xor_bits(a: &[u8; 16], b: &[u8; 16], n: usize) -> [u8; 16] {
     for i in 0..full {
         out[i] = a[i] ^ b[i];
     }
-    if n % 8 != 0 {
+    if !n.is_multiple_of(8) {
         let mask = 0xFF_u8 << (8 - n % 8);
         out[full] = (a[full] ^ b[full]) & mask;
     }

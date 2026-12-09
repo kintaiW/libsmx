@@ -390,7 +390,7 @@ fn t_key(a: u32) -> u32 {
 /// # 示例
 ///
 /// ```rust
-/// use libsmx::sm4::Sm4Key;
+/// use libsmx_fix::sm4::Sm4Key;
 ///
 /// let key = [0u8; 16];
 /// let sm4 = Sm4Key::new(&key);

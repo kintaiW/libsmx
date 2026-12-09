@@ -1,0 +1,139 @@
+# =============================================================================
+# libsmx 定时依赖安全审计 + 邮件通知
+# =============================================================================
+# 与 ci.yml 的分工：
+#   ci.yml                —— push / PR 时审计，拦住「新代码引入旧漏洞」
+#   security-audit.yml    —— 定时审计，拦住「代码没动但新 CVE 公布了」
+#
+# 触发：每天 UTC 03:00（北京时间 11:00）+ 手动触发（可强制发信验证链路）。
+# GitHub 高峰期定时任务可能延迟数分钟，属正常行为。
+#
+# 需要配置的 Repository Secrets（Settings → Secrets and variables → Actions）：
+#   SMTP_HOST          必填，SMTP 服务器，如 smtp.qq.com / smtp.exmail.qq.com
+#   SMTP_PORT          选填，默认 587
+#   SMTP_SECURITY      选填，starttls（默认）/ ssl / none
+#   SMTP_USER          必填（security=none 时可留空）
+#   SMTP_PASSWORD      必填（security=none 时可留空），建议使用应用专用密码/授权码
+#   AUDIT_MAIL_TO      必填，收件人，多个地址用逗号分隔
+#   AUDIT_MAIL_FROM    选填，默认同 SMTP_USER
+#
+# 可选 Repository Variables：
+#   AUDIT_MAIL_ON_SUCCESS   设为 0 表示只在新风险出现时发信（默认 1，每天发平安信）
+#
+# 未配置 SMTP 时：审计照常执行，结果写入 Actions 运行摘要，邮件步骤自动跳过。
+# =============================================================================
+
+name: 安全审计
+
+on:
+  schedule:
+    - cron: '0 3 * * *'
+  workflow_dispatch:
+    inputs:
+      force_mail:
+        description: '强制发送邮件（用于验证通知链路）'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: security-audit
+  # 审计告警不能被新的一次运行取消
+  cancel-in-progress: false
+
+env:
+  CARGO_TERM_COLOR: never
+  # 用通用约定关掉彩色输出，避免依赖特定版本 cargo-audit 的 --color 参数
+  NO_COLOR: "1"
+  CARGO_REGISTRIES_CRATES_IO_PROTOCOL: sparse
+
+jobs:
+  audit:
+    name: cargo audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: 签出代码
+        uses: actions/checkout@v4
+
+      - name: 安装 Rust 工具链（stable）
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: 安装 cargo-audit
+        # Reason: 与 ci.yml 保持一致；--locked 固定 cargo-audit 自身依赖，避免供应链漂移
+        run: cargo install cargo-audit --locked
+
+      - name: 运行依赖漏洞审计
+        id: audit
+        shell: bash
+        run: |
+          # Reason: GitHub 默认 bash -e -o pipefail，审计失败会直接中断，
+          #         后续的通知步骤就拿不到结果。此处显式关闭，由最后一步统一判成败。
+          set +e
+          cargo audit > audit-report.txt 2>&1
+          code=$?
+          set -e
+          cat audit-report.txt
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          exit 0
+
+      - name: 写入运行摘要
+        if: always()
+        shell: bash
+        env:
+          AUDIT_CODE: ${{ steps.audit.outputs.code }}
+        run: |
+          if [ ! -f audit-report.txt ]; then
+            echo "(审计步骤未产生输出)" > audit-report.txt
+          fi
+          if [ "$AUDIT_CODE" = "0" ]; then status="通过"; else status="发现需处置项"; fi
+          {
+            echo "## 依赖安全审计（cargo audit）"
+            echo
+            echo "- 状态: $status"
+            echo "- 仓库: ${{ github.repository }}"
+            echo "- 运行: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+            echo
+            echo '```text'
+            cat audit-report.txt
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: 保存审计报告
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cargo-audit-report
+          path: audit-report.txt
+          retention-days: 30
+          if-no-files-found: warn
+
+      - name: 发送邮件通知
+        if: always()
+        shell: bash
+        env:
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT }}
+          SMTP_SECURITY: ${{ secrets.SMTP_SECURITY }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          AUDIT_MAIL_TO: ${{ secrets.AUDIT_MAIL_TO }}
+          AUDIT_MAIL_FROM: ${{ secrets.AUDIT_MAIL_FROM }}
+          AUDIT_MAIL_ON_SUCCESS: ${{ vars.AUDIT_MAIL_ON_SUCCESS }}
+          AUDIT_FORCE_MAIL: ${{ inputs.force_mail }}
+          AUDIT_STATUS: ${{ steps.audit.outputs.code == '0' && 'pass' || 'fail' }}
+        run: python scripts/send_audit_mail.py audit-report.txt --status "$AUDIT_STATUS"
+
+      - name: 根据审计结果判定成败
+        if: always()
+        shell: bash
+        env:
+          AUDIT_CODE: ${{ steps.audit.outputs.code }}
+        run: |
+          if [ "$AUDIT_CODE" != "0" ]; then
+            echo "::error::cargo audit 发现需处置项或执行失败（退出码 $AUDIT_CODE）"
+            exit 1
+          fi
+          echo "依赖审计通过"

@@ -1,4 +1,4 @@
-# libsmx
+# libsmx-fix
 
 [![CI](https://github.com/kintaiW/libsmx/actions/workflows/ci.yml/badge.svg)](https://github.com/kintaiW/libsmx/actions/workflows/ci.yml)
 [![Crates.io](https://img.shields.io/crates/v/libsmx.svg)](https://crates.io/crates/libsmx)
@@ -33,13 +33,13 @@
 
 ```toml
 [dependencies]
-libsmx = "0.3"
+libsmx-fix = "0.3"
 ```
 
 ### SM3 哈希
 
 ```rust
-use libsmx::sm3::Sm3Hasher;
+use libsmx_fix::sm3::Sm3Hasher;
 
 // 一次性哈希
 let digest = Sm3Hasher::digest(b"abc");
@@ -55,7 +55,7 @@ assert_eq!(h.finalize(), digest);
 ### SM3 HMAC
 
 ```rust
-use libsmx::sm3::hmac_sm3;
+use libsmx_fix::sm3::hmac_sm3;
 
 let mac = hmac_sm3(b"secret-key", b"message");
 assert_eq!(mac.len(), 32);
@@ -64,7 +64,7 @@ assert_eq!(mac.len(), 32);
 ### SM2 签名 / 验签
 
 ```rust
-use libsmx::sm2::{generate_keypair, get_z, get_e, sign, verify};
+use libsmx_fix::sm2::{generate_keypair, get_z, get_e, sign, verify};
 
 let mut rng = rand::rngs::OsRng;
 
@@ -83,7 +83,7 @@ verify(&e, &pub_key, &sig).expect("签名有效");
 ### SM2 加密 / 解密
 
 ```rust
-use libsmx::sm2::{generate_keypair, sm2_encrypt, sm2_decrypt};
+use libsmx_fix::sm2::{generate_keypair, sm2_encrypt, sm2_decrypt};
 
 let mut rng = rand::rngs::OsRng;
 let (pri_key, pub_key) = generate_keypair(&mut rng);
@@ -97,7 +97,7 @@ assert_eq!(decrypted, plaintext);
 ### SM4-GCM（AEAD 认证加密）
 
 ```rust
-use libsmx::sm4::{sm4_encrypt_gcm, sm4_decrypt_gcm};
+use libsmx_fix::sm4::{sm4_encrypt_gcm, sm4_decrypt_gcm};
 
 let key   = [0u8; 16];
 let nonce = [0u8; 12];
@@ -112,7 +112,7 @@ assert_eq!(decrypted, plaintext);
 ### SM4-CBC
 
 ```rust
-use libsmx::sm4::{sm4_encrypt_cbc, sm4_decrypt_cbc};
+use libsmx_fix::sm4::{sm4_encrypt_cbc, sm4_decrypt_cbc};
 
 let key = [0u8; 16];
 let iv  = [0u8; 16];
@@ -126,8 +126,8 @@ assert_eq!(decrypted, plaintext);
 ### SM9 标识签名 / 验签
 
 ```rust
-use libsmx::sm9::{generate_sign_master_keypair, generate_sign_user_key};
-use libsmx::sm9::{sm9_sign, sm9_verify};
+use libsmx_fix::sm9::{generate_sign_master_keypair, generate_sign_user_key};
+use libsmx_fix::sm9::{sm9_sign, sm9_verify};
 
 let mut rng = rand::rngs::OsRng;
 
@@ -149,8 +149,8 @@ sm9_verify(msg, &h, &s, user_id, &sign_pub).unwrap();
 ### SM9 标识加密 / 解密
 
 ```rust
-use libsmx::sm9::{generate_enc_master_keypair, generate_enc_user_key};
-use libsmx::sm9::{sm9_encrypt, sm9_decrypt};
+use libsmx_fix::sm9::{generate_enc_master_keypair, generate_enc_user_key};
+use libsmx_fix::sm9::{sm9_encrypt, sm9_decrypt};
 
 let mut rng = rand::rngs::OsRng;
 
@@ -189,7 +189,7 @@ assert_eq!(decrypted, plaintext);
 
 ```toml
 [dependencies]
-libsmx = { version = "0.3", default-features = false }
+libsmx-fix = { version = "0.3", default-features = false }
 ```
 
 无 `alloc` 时，SM3 哈希、SM3 HMAC、SM2 签名/验签、SM4 ECB 仍可用（固定大小数组 API）。

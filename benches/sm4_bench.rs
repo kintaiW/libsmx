@@ -1,5 +1,5 @@
 use criterion::{criterion_group, criterion_main, BenchmarkId, Criterion};
-use libsmx::sm4::{sm4_encrypt_ecb, Sm4Key};
+use libsmx_fix::sm4::{sm4_encrypt_ecb, Sm4Key};
 
 fn bench_sm4_ecb(c: &mut Criterion) {
     let mut group = c.benchmark_group("SM4-ECB");

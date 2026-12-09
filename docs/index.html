@@ -428,7 +428,7 @@
               <span class="w-3 h-3 rounded-full bg-green-500/80"></span>
               <span class="text-xs text-gray-500 ml-2 font-mono">sm2_example.rs</span>
             </div>
-            <pre class="!rounded-t-none"><code class="language-rust">use libsmx::sm2::{generate_keypair, get_z, get_e, sign, verify};
+            <pre class="!rounded-t-none"><code class="language-rust">use libsmx_fix::sm2::{generate_keypair, get_z, get_e, sign, verify};
 
 let mut rng = rand::rngs::OsRng;
 
@@ -488,7 +488,7 @@ verify(&e, &pub_key, &sig).expect("signature valid");</code></pre>
               <span class="w-3 h-3 rounded-full bg-green-500/80"></span>
               <span class="text-xs text-gray-500 ml-2 font-mono">sm4_gcm_example.rs</span>
             </div>
-            <pre class="!rounded-t-none"><code class="language-rust">use libsmx::sm4::{sm4_encrypt_gcm, sm4_decrypt_gcm};
+            <pre class="!rounded-t-none"><code class="language-rust">use libsmx_fix::sm4::{sm4_encrypt_gcm, sm4_decrypt_gcm};
 
 let key   = [0u8; 16];
 let nonce = [0u8; 12];

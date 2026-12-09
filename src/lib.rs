@@ -1,4 +1,4 @@
-//! # libsmx
+//! # libsmx-fix
 //!
 //! Production-grade implementation of Chinese commercial cryptography standards:
 //!
@@ -17,7 +17,7 @@
 //! ## Quick Start
 //!
 //! ```rust
-//! use libsmx::sm3::Sm3Hasher;
+//! use libsmx_fix::sm3::Sm3Hasher;
 //!
 //! let mut h = Sm3Hasher::new();
 //! h.update(b"hello world");

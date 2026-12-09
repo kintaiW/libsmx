@@ -1,5 +1,5 @@
 use criterion::{criterion_group, criterion_main, Criterion};
-use libsmx::sm2::{decrypt, encrypt, generate_keypair, get_e, get_z, sign, verify};
+use libsmx_fix::sm2::{decrypt, encrypt, generate_keypair, get_e, get_z, sign, verify};
 use rand::rngs::OsRng;
 
 fn bench_sm2_keygen(c: &mut Criterion) {

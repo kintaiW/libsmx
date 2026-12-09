@@ -3,7 +3,7 @@
 //! # 示例
 //!
 //! ```rust
-//! use libsmx::sm3::Sm3Hasher;
+//! use libsmx_fix::sm3::Sm3Hasher;
 //!
 //! // 单次哈希
 //! let digest = Sm3Hasher::digest(b"abc");

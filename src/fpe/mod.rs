@@ -10,7 +10,7 @@
 //! ```rust
 //! # #[cfg(feature = "alloc")]
 //! # {
-//! use libsmx::fpe::FpeKey;
+//! use libsmx_fix::fpe::FpeKey;
 //!
 //! let key = [0u8; 16];
 //! let fpe = FpeKey::new(&key, 32).unwrap(); // 32 位域（如 IPv4 地址）

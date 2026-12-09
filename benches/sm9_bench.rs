@@ -1,5 +1,5 @@
 use criterion::{criterion_group, criterion_main, Criterion};
-use libsmx::sm9::{
+use libsmx_fix::sm9::{
     generate_enc_master_keypair, generate_enc_user_key, generate_sign_master_keypair,
     generate_sign_user_key, sm9_decrypt, sm9_encrypt, sm9_sign, sm9_verify, Sm9EncPubKey,
     Sm9SignPubKey,

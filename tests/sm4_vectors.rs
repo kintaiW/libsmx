@@ -3,7 +3,7 @@
 //! A.1 示例1：单次 ECB 加密
 //! A.2 示例2：1,000,000 次迭代 ECB 加密（验证算法迭代正确性）
 
-use libsmx::sm4::{sm4_decrypt_ecb, sm4_encrypt_ecb};
+use libsmx_fix::sm4::{sm4_decrypt_ecb, sm4_encrypt_ecb};
 
 /// GB/T 32907-2016 附录 A.1
 /// 密钥：0123456789abcdeffedcba9876543210
