@@ -13,6 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `rustls-provider`: pinned the rustls git revision and migrated to its new record-layer API; integration tests use the external-buffer connection API
 - Lockfile: `crossbeam-epoch` 0.9.20, `rand` 0.8.6 / 0.9.3, `spin` 0.9.9; dev-only `paste` 1.0.15 remains (RUSTSEC-2024-0436, no fixed version)
 - Raised dependency floors to the patched releases: `rand_core` >= 0.6.2 (RUSTSEC-2021-0023, see issue #2) and `rand` >= 0.8.6
+- Upgraded dev-only `serde_json` to 1.0.157 (RUSTSEC-2026-0649/0650/0659)
 
 ## [0.3.0] - 2025-03-09
 
