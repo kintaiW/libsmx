@@ -463,7 +463,7 @@ pub fn sm4_encrypt_ccm(
     tag_len: usize,
 ) -> Result<Vec<u8>, crate::error::Error> {
     assert!(
-        (4..=16).contains(&tag_len) && tag_len % 2 == 0,
+        (4..=16).contains(&tag_len) && tag_len.is_multiple_of(2),
         "CCM tag_len 须为 4~16 的偶数"
     );
 
@@ -654,7 +654,7 @@ pub fn sm4_encrypt_xts(
 ) -> Result<Vec<u8>, crate::error::Error> {
     // Reason: 非对齐输入在旧实现中被静默丢弃（最后不足 16 字节块跳过），
     //   导致密文比明文短而调用方无感知。拒绝非对齐输入防止数据静默丢失。
-    if data.is_empty() || data.len() % 16 != 0 {
+    if data.is_empty() || !data.len().is_multiple_of(16) {
         return Err(crate::error::Error::InvalidInputLength);
     }
 
@@ -690,7 +690,7 @@ pub fn sm4_decrypt_xts(
     data: &[u8],
 ) -> Result<Vec<u8>, crate::error::Error> {
     // Reason: 同 sm4_encrypt_xts，拒绝非对齐输入防止数据静默丢失。
-    if data.is_empty() || data.len() % 16 != 0 {
+    if data.is_empty() || !data.len().is_multiple_of(16) {
         return Err(crate::error::Error::InvalidInputLength);
     }
 
