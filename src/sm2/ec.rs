@@ -7,11 +7,11 @@ use crypto_bigint::{CtSelect, U256};
 use subtle::{Choice, ConditionallySelectable};
 
 use crate::error::Error;
-use crate::subtle_choice;
 use crate::sm2::field::{
     fp_add, fp_from_bytes, fp_inv, fp_mul, fp_neg, fp_square, fp_sub, fp_to_bytes, Fp, CURVE_A,
     CURVE_B, FIELD_MODULUS, GX, GY,
 };
+use crate::subtle_choice;
 
 // ── 仿射坐标点 ────────────────────────────────────────────────────────────────
 

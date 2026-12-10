@@ -17,9 +17,7 @@ use rustls::client::danger::{
 use rustls::client::ClientHandshake;
 use rustls::crypto::{CipherSuite, CryptoProvider, SignatureScheme, VerifiedIdentity};
 use rustls::enums::CertificateType;
-use rustls::{
-    ClientConfig, ClientSide, Connection, ServerConfig, ServerSide, SliceInput, Tcp,
-};
+use rustls::{ClientConfig, ClientSide, Connection, ServerConfig, ServerSide, SliceInput, Tcp};
 
 use libsmx::rustls_provider;
 use libsmx::sm2::{

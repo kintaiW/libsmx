@@ -7,11 +7,11 @@ use crypto_bigint::{CtSelect, U256};
 use subtle::{Choice, ConditionallySelectable};
 
 use crate::error::Error;
-use crate::subtle_choice;
 use crate::sm9::fields::fp::{
     fp_add, fp_from_bytes, fp_inv, fp_mul, fp_square, fp_sub, fp_to_bytes, Fp, FIELD_MODULUS, G1X,
     G1Y,
 };
+use crate::subtle_choice;
 
 // SM9 G1 曲线参数：y² = x³ + b，其中 a=0
 const CURVE_B: Fp = Fp::new(&U256::from_be_hex(
